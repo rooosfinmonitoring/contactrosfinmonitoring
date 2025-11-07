@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Росфинмониторинг — операторская линия</title>
+  <meta name="description" content="Контакты операторской линии: номера для связи с оператором, который соединит с ведущим специалистом. Кликабельные телефоны."/>
+  <style>
+    :root {
+      /* Приближенная палитра фирменных цветов Росфинмониторинга */
+      --brand-dark: #0b3d2e;   /* глубокий зеленый */
+      --brand:       #115c44;  /* основной зеленый */
+      --brand-acc:   #c8a35f;  /* золотистый акцент */
+      --ink:         #0e1c15;  /* основной текст */
+      --muted:       #6a7a73;  /* вторичный текст */
+      --bg:          #f4f7f5;  /* общий фон */
+      --card:        #ffffff;  /* фон карточек */
+      --ring:        rgba(17,92,68,.25);
+      --shadow:      0 10px 25px rgba(0,0,0,.07), 0 4px 12px rgba(0,0,0,.05);
+      --radius-xl:   18px;
+      --radius-2xl:  26px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, Roboto, system-ui, -apple-system, Segoe UI, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f7faf8 0%, var(--bg) 100%);
+      letter-spacing: .2px;
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: color-mix(in srgb, #ffffff 70%, #eaf3ee 30%);
+      border-bottom: 1px solid rgba(12, 60, 48, 0.08);
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px; }
+
+    .brand {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--brand-dark); text-decoration: none;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: .3px;
+    }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: radial-gradient(140% 140% at 30% 20%, #1b7b5a 0%, var(--brand) 45%, var(--brand-dark) 100%);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 8px 18px rgba(17,92,68,.25);
+      position: relative;
+    }
+    .brand-mark::after { /* декоративный колос/щит */
+      content: ""; position: absolute; inset: 9px; border-radius: 10px;
+      background:
+        conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.55) 0 25%, transparent 0 100%),
+        linear-gradient(180deg, rgba(200,163,95,.9), rgba(200,163,95,.35));
+      mask: radial-gradient(18px 18px at 50% 50%, black 55%, transparent 56%);
+      mix-blend-mode: screen;
+    }
+
+    /* Хиро-блок */
+    .hero { padding: 56px 20px 32px; }
+    .hero-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%);
+      border: 1px solid rgba(17,92,68,.12);
+      border-radius: var(--radius-2xl);
+      padding: 36px; box-shadow: var(--shadow);
+      display: grid; gap: 14px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      width: fit-content; padding: 6px 12px; border-radius: 999px;
+      background: #0f2b22; color: #e7f2ed; font-weight: 600; font-size: .82rem;
+      box-shadow: 0 6px 14px rgba(11,61,46,.25), inset 0 0 0 1px rgba(200,163,95,.45);
+    }
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-acc); box-shadow: 0 0 0 3px rgba(200,163,95,.25); }
+
+    h1 { margin: 4px 0 8px; font-size: clamp(1.6rem, 1.6rem + 1.6vw, 2.3rem); line-height: 1.15; color: var(--brand-dark); }
+    .subtitle { color: var(--muted); max-width: 70ch; font-size: 1.02rem; }
+
+    /* Грид телефонов */
+    .phones { padding: 14px 20px 64px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(17,92,68,.12);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px; display: grid; gap: 10px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.09), 0 6px 14px rgba(0,0,0,.06); border-color: rgba(17,92,68,.28); }
+    .label { font-size: .86rem; color: var(--muted); letter-spacing: .25px; }
+    .phone { font: 700 1.2rem/1.2 Inter, system-ui, sans-serif; color: var(--brand-dark); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      --_bg: #ffffff;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 12px; text-decoration: none; cursor: pointer;
+      border: 1px solid rgba(17,92,68,.22);
+      background: var(--_bg);
+      box-shadow: 0 4px 10px rgba(0,0,0,.05);
+      color: var(--brand-dark); font-weight: 600; font-size: .96rem;
+      transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 18px rgba(17,92,68,.15); border-color: rgba(17,92,68,.35); }
+    .btn.primary { --_bg: linear-gradient(180deg, #ffffff, #f7faf8); color: var(--brand-dark); }
+    .btn.call { background: linear-gradient(180deg, var(--brand-acc), #b88e4c); color: #0f1e17; border: 1px solid rgba(200,163,95,.6); }
+
+    .btn .icon { width: 18px; height: 18px; display: inline-block; }
+    .btn .icon svg { width: 18px; height: 18px; display: block; }
+
+    /* Подвал */
+    footer { background: #0d2c23; color: #e9f2ee; padding: 36px 20px 28px; border-top: 1px solid rgba(200,163,95,.25); }
+    .footer-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 800px) { .footer-grid { grid-template-columns: 2fr 1fr; } }
+    .foot-title { font-weight: 700; color: #f3f8f6; margin-bottom: 10px; }
+    .foot-muted { color: #c6d7d0; font-size: .96rem; }
+    .foot-links { display: grid; gap: 10px; }
+    .foot-links a { color: #f6e7c9; text-decoration: none; border-bottom: 1px dashed rgba(200,163,95,.35); width: fit-content; }
+    .foot-links a:hover { color: #fff1d2; border-color: rgba(200,163,95,.6); }
+
+    .legal { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); color: #a9bbb4; font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Росфинмониторинг · операторская линия</span>
+      </a>
+      <nav style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="btn primary" href="#contacts">Контакты</a>
+        <a class="btn primary" href="#phones">Номера</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <span class="badge"><span class="dot"></span> Служба поддержки</span>
+          <h1>Связь с оператором для соединения с&nbsp;ведущим специалистом</h1>
+          <p class="subtitle">Ниже расположены прямые номера. Нажмите на любой номер, чтобы сразу позвонить с мобильного устройства или клиента телефонии.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="phones" class="phones">
+      <div class="wrap">
+        <div class="grid">
+          <!-- Карточки номеров -->
+          <!-- Каждый телефон кликабелен через tel: -->
+          
+          <!-- 1 -->
+          <article class="card">
+            <span class="label">Оператор</span>
+            <div class="phone">+7 (919) 426-13-56</div>
+            <div class="actions">
+              <a class="btn call" href="tel:+79194261356" aria-label="Позвонить +7 (919) 426-13-56">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l2-2c.3-.3.8-.4 1.2-.3 1 .3 2 .5 3.1.5.7 0 1.3.6 1.3 1.3V20c0 .7-.6 1.3-1.3 1.3C9.9 21.3 2.7 14.1 2.7 5.3 2.7 4.6 3.3 4 4 4h3.1c.7 0 1.3.6 1.3 1.3 0 1.1.2 2.1.5 3.1.1.4 0 .8-.3 1.2l-2 2Z" fill="currentColor"/></svg>
+                </span>
+                Позвонить
+              </a>
+              <a class="btn" href="sms:+79194261356" aria-label="Отправить SMS на +7 (919) 426-13-56">SMS</a>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (919) 426-19-65</div><div class="actions"><a class="btn call" href="tel:+79194261965">Позвонить</a><a class="btn" href="sms:+79194261965">SMS</a></div></article>
+          <!-- 3 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (987) 238-24-63</div><div class="actions"><a class="btn call" href="tel:+79872382463">Позвонить</a><a class="btn" href="sms:+79872382463">SMS</a></div></article>
+          <!-- 4 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (987) 238-53-91</div><div class="actions"><a class="btn call" href="tel:+79872385391">Позвонить</a><a class="btn" href="sms:+79872385391">SMS</a></div></article>
+          <!-- 5 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (919) 426-20-99</div><div class="actions"><a class="btn call" href="tel:+79194262099">Позвонить</a><a class="btn" href="sms:+79194262099">SMS</a></div></article>
+          <!-- 6 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (983) 467-62-76</div><div class="actions"><a class="btn call" href="tel:+79834676276">Позвонить</a><a class="btn" href="sms:+79834676276">SMS</a></div></article>
+          <!-- 7 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (983) 318-60-97</div><div class="actions"><a class="btn call" href="tel:+79833186097">Позвонить</a><a class="btn" href="sms:+79833186097">SMS</a></div></article>
+          <!-- 8 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (913) 477-81-28</div><div class="actions"><a class="btn call" href="tel:+79134778128">Позвонить</a><a class="btn" href="sms:+79134778128">SMS</a></div></article>
+          <!-- 9 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (983) 468-06-81</div><div class="actions"><a class="btn call" href="tel:+79834680681">Позвонить</a><a class="btn" href="sms:+79834680681">SMS</a></div></article>
+          <!-- 10 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (983) 619-43-12</div><div class="actions"><a class="btn call" href="tel:+79836194312">Позвонить</a><a class="btn" href="sms:+79836194312">SMS</a></div></article>
+          <!-- 11 -->
+          <article class="card"><span class="label">Оператор</span><div class="phone">+7 (913) 477-83-22</div><div class="actions"><a class="btn call" href="tel:+79134778322">Позвонить</a><a class="btn" href="sms:+79134778322">SMS</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" aria-labelledby="contacts-title" style="padding: 0 20px 72px;">
+      <div class="wrap">
+        <div class="hero-card" style="padding:28px 28px 24px;">
+          <h2 id="contacts-title" style="margin:0 0 8px; font-size:1.4rem; color:var(--brand-dark);">Контактная информация</h2>
+          <p class="subtitle" style="margin:0 0 10px;">Ниже — общий раздел контактов. При необходимости вы можете заменить данные на актуальные официальные.</p>
+          <div style="display:grid; gap:10px;">
+            <div><strong>E‑mail (для связи):</strong> <a href="mailto:info@fedsfm.ru">info@fedsfm.ru</a></div>
+            <div><strong>График работы линии:</strong> Пн–Пт, 08:00–18:00 (МСК)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="foot-title">Росфинмониторинг</div>
+        <p class="foot-muted">Сайт с телефонами операторской линии для соединения с&nbsp;ведущим специалистом. Номера кликабельны: нажмите для набора.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#phones">Номера операторов</a>
+        <a href="#contacts">Контактная информация</a>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <div>© <span id="year"></span> Росфинмониторинг. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Текущий год в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
